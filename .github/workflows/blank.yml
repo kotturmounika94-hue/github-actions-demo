@@ -1,0 +1,45 @@
+name: Demo CI/CD Pipeline
+ 
+on:
+  workflow_dispatch:
+  push:
+ 
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Build
+        run: echo "Building the application..."
+ 
+  test:
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Run Tests
+        run: echo "Running unit tests..."
+ 
+  code-analysis:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - name: Code Analysis
+        run: echo "Running code analysis..."
+ 
+  security-scan:
+    runs-on: ubuntu-latest
+    needs: code-analysis
+    steps:
+      - name: Security Scan
+        run: echo "Running security scan..."
+ 
+  deploy:
+    runs-on: ubuntu-latest
+    needs: security-scan
+    steps:
+      -name: Deploy
+       run: echo "Deploying application..."
+    steps:
+      - name: Deploy
+        run: echo "Deploying application..."
+ 
