@@ -38,8 +38,4 @@ jobs:
     needs: security-scan
     steps:
       - name: Deploy
-        run: echo "deploying application..."
-    steps:
-      - name: Deploy
         run: echo "Deploying application..."
- 
